@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlyn López - Ingeniera en Sistemas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d0d;
+            color: white;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #0d0d0d;
+            padding: 1.5rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #b794f6;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            color: #b794f6;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #b794f6;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        #presentacion {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #presentacion h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s;
+        }
+
+        #presentacion h2 {
+            font-size: 2rem;
+            color: #b794f6;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        #presentacion p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: fadeIn 1.5s;
+        }
+
+        .btn-cv, .btn-tareas {
+            background-color: #b794f6;
+            color: #0d0d0d;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .btn-cv:hover, .btn-tareas:hover {
+            background-color: #9f7aea;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(183, 148, 246, 0.4);
+        }
+
+        .btn-tareas {
+            background-color: #1a1a1a;
+            color: #b794f6;
+            border: 2px solid #b794f6;
+        }
+
+        #proyectos h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #b794f6;
+        }
+
+        .proyectos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .proyecto-card {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .proyecto-card:hover {
+            transform: translateY(-10px);
+            border-color: #b794f6;
+        }
+
+        .proyecto-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #b794f6, #0d0d0d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .proyecto-content {
+            padding: 1.5rem;
+        }
+
+        .proyecto-content h3 {
+            color: #b794f6;
+            margin-bottom: 0.5rem;
+        }
+
+        .proyecto-content p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .proyecto-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background-color: #b794f6;
+            color: #0d0d0d;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .btn-ejecutar {
+            background-color: #b794f6;
+            color: #0d0d0d;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-ejecutar:hover {
+            background-color: #9f7aea;
+            transform: scale(1.05);
+        }
+
+        #sobre-mi {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #sobre-mi h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #b794f6;
+        }
+
+        .sobre-mi-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .sobre-mi-foto {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #b794f6, #9f7aea);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 5px solid #b794f6;
+        }
+
+        .sobre-mi-texto {
+            max-width: 600px;
+        }
+
+        .sobre-mi-texto p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .habilidades {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .habilidad {
+            background-color: #1a1a1a;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            border-left: 4px solid #b794f6;
+        }
+
+        #contacto h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #b794f6;
+        }
+
+        .contacto-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #b794f6;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #b794f6;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-submit {
+            background-color: #b794f6;
+            color: #0d0d0d;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #9f7aea;
+            transform: translateY(-2px);
+        }
+
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .red-social {
+            width: 50px;
+            height: 50px;
+            background-color: #b794f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d0d0d;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .red-social:hover {
+            background-color: #9f7aea;
+            transform: scale(1.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            margin: 5% auto;
+            padding: 2rem;
+            border: 2px solid #b794f6;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .close {
+            color: #b794f6;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #9f7aea;
+        }
+
+        .modal h3 {
+            color: #b794f6;
+            margin-bottom: 1rem;
+        }
+
+        .modal input, .modal textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            background-color: #0d0d0d;
+            border: 2px solid #333;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .modal button {
+            background-color: #b794f6;
+            color: #0d0d0d;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .modal button:hover {
+            background-color: #9f7aea;
+        }
+
+        .resultado {
+            background-color: #0d0d0d;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            border-left: 4px solid #b794f6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: #0d0d0d;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                border-top: 2px solid #b794f6;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            #presentacion h1 {
+                font-size: 2.5rem;
+            }
+
+            #presentacion h2 {
+                font-size: 1.5rem;
+            }
+
+            #presentacion p {
+                font-size: 1.1rem;
+            }
+
+            .proyectos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sobre-mi-content {
+                flex-direction: column;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SL</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="presentacion">
+        <h1>Bienvenidos a mi Portafolio Web</h1>
+        <p style="font-size: 1.3rem; margin-bottom: 0.3rem; opacity: 0.9;">Su servidora:</p>
+        <h2>Sherlyn Alexandra López Francisco</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 0.3rem;"><strong>No. Carnet:</strong> 2790-25-28074</p>
+        <p style="font-size: 1.1rem; margin-bottom: 0.3rem;"><strong>CARRERA:</strong></p>
+        <p style="font-size: 1.2rem; color: #b794f6; margin-bottom: 1.5rem; font-weight: 600;">Ingeniería en Sistemas</p>
+        <p style="max-width: 700px;">Estudiante aprendiendo a programar y quiero seguir mejorando. Poco a poco voy avanzando para lograr mis metas.</p>
+        <div>
+            <a href="#" class="btn-cv" download>Descargar CV</a>
+            <button class="btn-tareas" onclick="scrollToProyectos()">🎯 Mis Proyectos</button>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2>Mis Proyectos</h2>
+        <div class="proyectos-grid">
+            <div class="proyecto-card">
+                <div class="proyecto-img">📅</div>
+                <div class="proyecto-content">
+                    <h3>Proyecto 1: Conversión de Días</h3>
+                    <p>Programa que convierte días a años, meses, semanas y días usando estructuras While y Do-While.</p>
+                    <div class="proyecto-tech">
+                        <span class="tech-tag">While</span>
+                        <span class="tech-tag">Do-While</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <button class="btn-ejecutar" onclick="ejecutarProyecto1()">▶ Ejecutar</button>
+                </div>
+            </div>
+
+            <div class="proyecto-card">
+                <div class="proyecto-img">🔢</div>
+                <div class="proyecto-content">
+                    <h3>Proyecto 2: FizzBuzz</h3>
+                    <p>Muestra números del 1 al 100 sustituyendo múltiplos de 3 por "fizz", de 5 por "buzz" y de ambos por "fizzbuzz".</p>
+                    <div class="proyecto-tech">
+                        <span class="tech-tag">Ciclos</span>
+                        <span class="tech-tag">Condicionales</span>
+                    </div>
+                    <button class="btn-ejecutar" onclick="ejecutarProyecto2()">▶ Ejecutar</button>
+                </div>
+            </div>
+
+            <div class="proyecto-card">
+                <div class="proyecto-img">🔤</div>
+                <div class="proyecto-content">
+                    <h3>Proyecto 3: Detector de Anagramas</h3>
+                    <p>Función que determina si dos palabras son anagramas (reordenamiento de letras).</p>
+                    <div class="proyecto-tech">
+                        <span class="tech-tag">Strings</span>
+                        <span class="tech-tag">Algoritmos</span>
+                    </div>
+                    <button class="btn-ejecutar" onclick="ejecutarProyecto3()">▶ Ejecutar</button>
+                </div>
+            </div>
+
+            <div class="proyecto-card">
+                <div class="proyecto-img">💻</div>
+                <div class="proyecto-content">
+                    <h3>Proyecto 4: Decimal a Binario</h3>
+                    <p>Convierte un número decimal a su representación binaria sin usar funciones predefinidas.</p>
+                    <div class="proyecto-tech">
+                        <span class="tech-tag">Conversión</span>
+                        <span class="tech-tag">Matemáticas</span>
+                    </div>
+                    <button class="btn-ejecutar" onclick="ejecutarProyecto4()">▶ Ejecutar</button>
+                </div>
+            </div>
+
+            <div class="proyecto-card">
+                <div class="proyecto-img">🔄</div>
+                <div class="proyecto-content">
+                    <h3>Proyecto 5: Detector de Palíndromos</h3>
+                    <p>Verifica si una palabra o frase es palíndromo (se lee igual al derecho y al revés).</p>
+                    <div class="proyecto-tech">
+                        <span class="tech-tag">Strings</span>
+                        <span class="tech-tag">Validación</span>
+                    </div>
+                    <button class="btn-ejecutar" onclick="ejecutarProyecto5()">▶ Ejecutar</button>
+                </div>
+            </div>
+
+            <div class="proyecto-card">
+                <div class="proyecto-img">➗</div>
+                <div class="proyecto-content">
+                    <h3>Proyecto 6: MCD y MCM</h3>
+                    <p>Calcula el Máximo Común Divisor y Mínimo Común Múltiplo de dos números usando el algoritmo de Euclides.</p>
+                    <div class="proyecto-tech">
+                        <span class="tech-tag">Euclides</span>
+                        <span class="tech-tag">Matemáticas</span>
+                    </div>
+                    <button class="btn-ejecutar" onclick="ejecutarProyecto6()">▶ Ejecutar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <div class="sobre-mi-content">
+            <div class="sobre-mi-foto">👩🏻‍💻</div>
+            <div class="sobre-mi-texto">
+                <p>Soy Sherlyn López, estudiante de Ingeniería en Sistemas y estoy aprendiendo sobre esta carrera y quiero mejorar en el futuro🚀.</p>
+                <p>Mi enfoque principal está en aprender a programar y seguir mejorando poco a poco cada día</p>
+                <p>Siempre busco aprender más y seguir meojorando en lo que estudio.</p>
+                
+                <div class="habilidades">
+                    <div class="habilidad">C++</div>
+                    <div class="habilidad">HTML & CSS</div>
+                    <div class="habilidad">JavaScript</div>
+                    <div class="habilidad">Algoritmos</div>
+                    <div class="habilidad">Resolución de Problemas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <div class="contacto-container">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Mensaje</button>
+            </form>
+
+            <div class="redes-sociales">
+                <a href="#" class="red-social" title="LinkedIn">in</a>
+                <a href="#" class="red-social" title="GitHub">gh</a>
+                <a href="#" class="red-social" title="Email">@</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modales -->
+    <div id="modalProyecto1" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalProyecto1')">&times;</span>
+            <h3>Conversión de Días</h3>
+            <input type="number" id="diasInput" placeholder="Ingrese número de días" min="0">
+            <button onclick="calcularDias()">Calcular</button>
+            <div id="resultadoDias" class="resultado" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="modalProyecto2" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalProyecto2')">&times;</span>
+            <h3>FizzBuzz (1-100)</h3>
+            <button onclick="calcularFizzBuzz()">Ejecutar FizzBuzz</button>
+            <div id="resultadoFizzBuzz" class="resultado" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="modalProyecto3" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalProyecto3')">&times;</span>
+            <h3>Detector de Anagramas</h3>
+            <input type="text" id="palabra1" placeholder="Primera palabra">
+            <input type="text" id="palabra2" placeholder="Segunda palabra">
+            <button onclick="verificarAnagramas()">Verificar</button>
+            <div id="resultadoAnagramas" class="resultado" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="modalProyecto4" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalProyecto4')">&times;</span>
+            <h3>Decimal a Binario</h3>
+            <input type="number" id="decimalInput" placeholder="Ingrese número decimal" min="0">
+            <button onclick="convertirBinario()">Convertir</button>
+            <div id="resultadoBinario" class="resultado" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="modalProyecto5" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalProyecto5')">&times;</span>
+            <h3>Detector de Palíndromos</h3>
+            <input type="text" id="fraseInput" placeholder="Ingrese palabra o frase">
+            <button onclick="verificarPalindromo()">Verificar</button>
+            <div id="resultadoPalindromo" class="resultado" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div id="modalProyecto6" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalProyecto6')">&times;</span>
+            <h3>MCD y MCM</h3>
+            <input type="number" id="num1Input" placeholder="Primer número">
+            <input type="number" id="num2Input" placeholder="Segundo número">
+            <button onclick="calcularMCDMCM()">Calcular</button>
+            <div id="resultadoMCDMCM" class="resultado" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaré pronto.');
+            e.target.reset();
+        });
+
+        function scrollToProyectos() {
+            document.getElementById('proyectos').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cerrarModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // PROYECTO 1
+        function ejecutarProyecto1() {
+            document.getElementById('modalProyecto1').style.display = 'block';
+        }
+
+        function calcularDias() {
+            let diasTotales = parseInt(document.getElementById('diasInput').value);
+            if (!diasTotales || diasTotales < 0) {
+                alert('Por favor ingrese un número válido de días');
+                return;
+            }
+
+            let ayos = 0, meses = 0, semanas = 0, dias = 0;
+            let original = diasTotales;
+
+            while (diasTotales >= 365) {
+                diasTotales -= 365;
+                ayos++;
+            }
+            while (diasTotales >= 30) {
+                diasTotales -= 30;
+                meses++;
+            }
+            while (diasTotales >= 7) {
+                diasTotales -= 7;
+                semanas++;
+            }
+            dias = diasTotales;
+
+            let resultado = `<strong>Resultado con While:</strong><br>
+                ${original} días equivale a:<br>
+                ${ayos} años, ${meses} meses, ${semanas} semanas y ${dias} días<br><br>`;
+
+            diasTotales = original;
+            ayos = 0; meses = 0; semanas = 0; dias = 0;
+
+            do {
+                if (diasTotales >= 365) {
+                    diasTotales -= 365;
+                    ayos++;
+                }
+            } while (diasTotales >= 365);
+
+            do {
+                if (diasTotales >= 30) {
+                    diasTotales -= 30;
+                    meses++;
+                }
+            } while (diasTotales >= 30);
+
+            do {
+                if (diasTotales >= 7) {
+                    diasTotales -= 7;
+                    semanas++;
+                }
+            } while (diasTotales >= 7);
+
+            dias = diasTotales;
+
+            resultado += `<strong>Resultado con Do-While:</strong><br>
+                ${original} días equivale a:<br>
+                ${ayos} años, ${meses} meses, ${semanas} semanas y ${dias} días`;
+
+            document.getElementById('resultadoDias').innerHTML = resultado;
+            document.getElementById('resultadoDias').style.display = 'block';
+        }
+
+        // PROYECTO 2
+        function ejecutarProyecto2() {
+            document.getElementById('modalProyecto2').style.display = 'block';
+        }
+
+        function calcularFizzBuzz() {
+            let resultado = '';
+            let i = 1;
+
+            while (i <= 100) {
+                if (i % 3 === 0 && i % 5 === 0) {
+                    resultado += 'fizzbuzz<br>';
+                } else if (i % 3 === 0) {
+                    resultado += 'fizz<br>';
+                } else if (i % 5 === 0) {
+                    resultado += 'buzz<br>';
+                } else {
+                    resultado += i + '<br>';
+                }
+                i++;
+            }
+
+            document.getElementById('resultadoFizzBuzz').innerHTML = resultado;
+            document.getElementById('resultadoFizzBuzz').style.display = 'block';
+        }
+
+        // PROYECTO 3
+        function ejecutarProyecto3() {
+            document.getElementById('modalProyecto3').style.display = 'block';
+        }
+
+        function aMinusculas(texto) {
+            let resultado = '';
+            for (let i = 0; i < texto.length; i++) {
+                let char = texto[i];
+                if (char >= 'A' && char <= 'Z') {
+                    resultado += String.fromCharCode(char.charCodeAt(0) + 32);
+                } else {
+                    resultado += char;
+                }
+            }
+            return resultado;
+        }
+
+        function ordenarLetras(palabra) {
+            let arr = palabra.split('');
+            for (let i = 0; i < arr.length - 1; i++) {
+                for (let j = 0; j < arr.length - i - 1; j++) {
+                    if (arr[j] > arr[j + 1]) {
+                        let temp = arr[j];
+                        arr[j] = arr[j + 1];
+                        arr[j + 1] = temp;
+                    }
+                }
+            }
+            return arr.join('');
+        }
+
+        function sonAnagramas(palabra1, palabra2) {
+            if (palabra1 === palabra2) return false;
+            if (palabra1.length !== palabra2.length) return false;
+
+            palabra1 = aMinusculas(palabra1);
+            palabra2 = aMinusculas(palabra2);
+
+            palabra1 = ordenarLetras(palabra1);
+            palabra2 = ordenarLetras(palabra2);
+
+            return palabra1 === palabra2;
+        }
+
+        function verificarAnagramas() {
+            let palabra1 = document.getElementById('palabra1').value.trim();
+            let palabra2 = document.getElementById('palabra2').value.trim();
+
+            if (!palabra1 || !palabra2) {
+                alert('Por favor ingrese ambas palabras');
+                return;
+            }
+
+            let resultado = sonAnagramas(palabra1, palabra2) 
+                ? `<strong style="color: #b794f6;">✓ Verdadero:</strong> "${palabra1}" y "${palabra2}" son anagramas.`
+                : `<strong style="color: #ff6b6b;">✗ Falso:</strong> "${palabra1}" y "${palabra2}" NO son anagramas.`;
+
+            document.getElementById('resultadoAnagramas').innerHTML = resultado;
+            document.getElementById('resultadoAnagramas').style.display = 'block';
+        }
+
+        // PROYECTO 4
+        function ejecutarProyecto4() {
+            document.getElementById('modalProyecto4').style.display = 'block';
+        }
+
+        function convertirBinario() {
+            let numero = parseInt(document.getElementById('decimalInput').value);
+
+            if (isNaN(numero) || numero < 0) {
+                alert('Por favor ingrese un número positivo válido');
+                return;
+            }
+
+            if (numero === 0) {
+                document.getElementById('resultadoBinario').innerHTML = 
+                    `<strong>Número decimal:</strong> 0<br><strong>Número binario:</strong> 0`;
+                document.getElementById('resultadoBinario').style.display = 'block';
+                return;
+            }
+
+            let binario = [];
+            let original = numero;
+
+            while (numero > 0) {
+                binario.push(numero % 2);
+                numero = Math.floor(numero / 2);
+            }
+
+            let resultado = binario.reverse().join('');
+
+            document.getElementById('resultadoBinario').innerHTML = 
+                `<strong>Número decimal:</strong> ${original}<br><strong>Número binario:</strong> ${resultado}`;
+            document.getElementById('resultadoBinario').style.display = 'block';
+        }
+
+        // PROYECTO 5
+        function ejecutarProyecto5() {
+            document.getElementById('modalProyecto5').style.display = 'block';
+        }
+
+        function limpiarTexto(texto) {
+            let limpio = '';
+            for (let i = 0; i < texto.length; i++) {
+                let c = texto[i];
+
+                if (c >= 'A' && c <= 'Z') {
+                    c = String.fromCharCode(c.charCodeAt(0) + 32);
+                }
+
+                const tildes = {'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u'};
+                if (tildes[c]) c = tildes[c];
+
+                if (c >= 'a' && c <= 'z') {
+                    limpio += c;
+                }
+            }
+            return limpio;
+        }
+
+        function esPalindromo(texto) {
+            texto = limpiarTexto(texto);
+            let inicio = 0;
+            let fin = texto.length - 1;
+
+            while (inicio < fin) {
+                if (texto[inicio] !== texto[fin]) {
+                    return false;
+                }
+                inicio++;
+                fin--;
+            }
+            return true;
+        }
+
+        function verificarPalindromo() {
+            let frase = document.getElementById('fraseInput').value;
+
+            if (!frase.trim()) {
+                alert('Por favor ingrese una palabra o frase');
+                return;
+            }
+
+            let resultado = esPalindromo(frase)
+                ? `<strong style="color: #b794f6;">✓ Verdadero:</strong> "${frase}" es un palíndromo.`
+                : `<strong style="color: #ff6b6b;">✗ Falso:</strong> "${frase}" NO es un palíndromo.`;
+
+            document.getElementById('resultadoPalindromo').innerHTML = resultado;
+            document.getElementById('resultadoPalindromo').style.display = 'block';
+        }
+
+        // PROYECTO 6
+        function ejecutarProyecto6() {
+            document.getElementById('modalProyecto6').style.display = 'block';
+        }
+
+        function calcularMCD(a, b) {
+            if (a < 0) a = -a;
+            if (b < 0) b = -b;
+
+            while (b !== 0) {
+                let resto = a % b;
+                a = b;
+                b = resto;
+            }
+            return a;
+        }
+
+        function calcularMCM(a, b) {
+            if (a === 0 || b === 0) return 0;
+
+            let mcd = calcularMCD(a, b);
+            let mcm = (a * b) / mcd;
+
+            if (mcm < 0) mcm = -mcm;
+
+            return mcm;
+        }
+
+        function calcularMCDMCM() {
+            let num1 = parseInt(document.getElementById('num1Input').value);
+            let num2 = parseInt(document.getElementById('num2Input').value);
+
+            if (isNaN(num1) || isNaN(num2)) {
+                alert('Por favor ingrese ambos números');
+                return;
+            }
+
+            let mcd = calcularMCD(num1, num2);
+            let mcm = calcularMCM(num1, num2);
+
+            document.getElementById('resultadoMCDMCM').innerHTML = 
+                `<strong>Números ingresados:</strong> ${num1} y ${num2}<br>
+                <strong>MCD (Máximo Común Divisor):</strong> ${mcd}<br>
+                <strong>MCM (Mínimo Común Múltiplo):</strong> ${mcm}`;
+            document.getElementById('resultadoMCDMCM').style.display = 'block';
+        }
+    </script>
+</body>
+</html
